@@ -5424,267 +5424,267 @@ def plotMicrodiskTheoryCompareCalcVsSimple(saveBool = False):
     
     plt.show()
     
-
+dataLitRev = [
+    # {
+    #     "year": 2008,
+    #     "url": "https://www.nature.com/articles/nphys1075#Sec2",
+    #     "sensitivity_nTpRootHz": 1e3,
+    #     "volume_mm3": (100e-6)**3,
+    #     "green_power_uW": None,
+    #     "largest_dimension_nm": 100,
+    #     "type": 'Single',
+    #     "bibtex": "Taylor2008"
+    # },
+    # {
+    #     "year": 2008,
+    #     "url": "https://www.nature.com/articles/nature07279",
+    #     "sensitivity_nTpRootHz": 0.5e3,
+    #     "volume_mm3": (100e-6)**3,
+    #     "green_power_uW": None,
+    #     "largest_dimension_nm": 100,
+    #     "type": 'Single',
+    #     "bibtex": "Maze2008"
+    # },
+    {
+        "year": 2013,
+        "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.110.130802#supplemental",
+        "sensitivity_nTpRootHz": 50,
+        "volume_mm3": (100e-6)**3,
+        "green_power_uW": 1.2e3,
+        "largest_dimension_nm": None,
+        "type": 'Single',
+        "bibtex": "Fang2013"
+    },
+    {
+        "year": 2015,
+        "url": "https://www.nature.com/articles/nphys3291",
+        "sensitivity_nTpRootHz": 290e-3,
+        "volume_mm3": 3 * 3 * 0.3,
+        "green_power_uW": 50e3,
+        "largest_dimension_nm": 300e3,
+        "type": 'Ensemble',
+        "bibtex": "Clevenson2015"
+    },
+    {
+        "year": 2016,
+        "url": "https://www.pnas.org/doi/10.1073/pnas.1601513113",
+        "sensitivity_nTpRootHz": 15e-3,
+        "volume_mm3": 13 * 200 * 2000 * 1e-9,
+        "green_power_uW": 4.5e6,
+        "largest_dimension_nm": 2e6,
+        "type": 'Ensemble',
+        "bibtex": "Barry2016"
+    },
+    # {
+    #     "bibtex": "Pelliccione2016",
+    #     "year": 2016,
+    #     "url": "https://doi.org/10.1038/nnano.2016.68",
+    #     "sensitivity_nTpRootHz": 3e3,
+    #     "volume_mm3": (10e-6)**2*200e-6,
+    #     "green_power_uW": 30,
+    #     "largest_dimension_nm": 6,
+    #     "type": 'Single'
+    # },
+    {
+        "year": 2020,
+        "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.14.044058",
+        "sensitivity_nTpRootHz": 310e-3,
+        "volume_mm3": 600 * 4650 * 1e-9,
+        "green_power_uW": 1e6,
+        "largest_dimension_nm": 4650,
+        "type": 'Ensemble',
+        "bibtex": "Patel2020"
+    },
+    {
+        "year": 2021,
+        "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/qute.202000111",
+        "sensitivity_nTpRootHz": 344e-3,
+        "volume_mm3": (0.5*np.pi*0.035**2),
+        # "volume_mm3": 0.8*0.8*0.5,
+        "green_power_uW": 23.5e3,
+        "largest_dimension_nm": 0.5e6,
+        "type": 'Ensemble',
+        "bibtex": "Sturner2021"
+    },
+    {
+        "bibtex": "Zhang2021",
+        "year": 2021,
+        "url": "https://journals.aps.org/prapplied/pdf/10.1103/PhysRevApplied.15.064075",
+        "sensitivity_nTpRootHz": 17e-3,
+        "volume_mm3": 0.5,
+        "green_power_uW": 100e3,
+        "type": 'Ensemble',
+    },
+    {
+        "year": 2022,
+        "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.17.014009",
+        "sensitivity_nTpRootHz": 70e-3,
+        "volume_mm3": 200 * 200 * 3 * 1e-9,
+        "green_power_uW": 400e3,
+        "largest_dimension_nm": 200e3,
+        "type": 'Ensemble',
+        "bibtex": "HyunShim2022"
+    },
+    {
+        "year": 2023,
+        "url": "https://pubs.acs.org/doi/pdf/10.1021/acsphotonics.3c00259",
+        "sensitivity_nTpRootHz": 4.2e3, #PNSL sensitivity
+        "volume_mm3": 1e-8, #40e-3*0.25e-6
+        "green_power_uW": 0.09,
+        "largest_dimension_nm": 40e3,
+        "type": 'Ensemble',
+        "bibtex": "Li2023"
+    },
+    {
+        "year": 2023,
+        "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.19.044042",
+        "sensitivity_nTpRootHz": 30e-3,
+        "volume_mm3": 1,
+        "green_power_uW": 1.8e6,
+        "largest_dimension_nm": 1e6,
+        "type": 'Ensemble',
+        "bibtex": "Graham2023"
+    },
+    {
+        "year": 2024,
+        "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.22.044069",
+        "sensitivity_nTpRootHz": 0.46e-3,
+        "volume_mm3": 3 * 3 * 0.62,
+        "green_power_uW": 12e6,
+        "largest_dimension_nm": 3e6,
+        "type": 'Ensemble',
+        "bibtex": "Barry2024"
+    },
+    {
+        "bibtex": "Sekiguchi2024",
+        "year": 2024,
+        "url": "https://journals.aps.org/prapplied/pdf/10.1103/PhysRevApplied.21.064010",
+        "sensitivity_nTpRootHz": 9.4e-3,
+        "volume_mm3": 4e-3, # sensing volume of 4 × 10−3 mm3
+        "green_power_uW": 390e3,
+        "largest_dimension_nm": 400e3,
+        "type": 'Ensemble'
+    },
+    {
+        "year": 2025,
+        "url": "https://www.nature.com/articles/s43246-025-00770-x#Sec14",
+        "sensitivity_nTpRootHz": 1e3,
+        # "volume_mm3": 2.6 * 0.44 * 0.1 * 1e-9,
+        "volume_mm3": np.pi*2.8**2 * 0.7 * 1e-9,
+        "green_power_uW": 10e3,
+        "largest_dimension_nm": 2600,
+        "type": 'Ensemble',
+        "bibtex": "Katsumi2025"
+    },
+    {
+        "bibtex": "Sorensen2025",
+        "year": 2025,
+        "url": None,
+        "sensitivity_nTpRootHz": 58,
+        "volume_mm3": 0.8 * 3.1416 * ((4.4/2) ** 2) * 1e-9,
+        "green_power_uW": 250,
+        "largest_dimension_nm": 4400,
+        "type": 'Ensemble'
+    },
+    {
+        "bibtex": "Acosta2010",
+        "year": 2010,
+        "url": None,
+        "sensitivity_nTpRootHz": 7,
+        "volume_mm3": 0.05*0.05*0.3,
+        "green_power_uW": 8e5,
+        "IR_power_W": 8e-3,
+        "length_um": 300,
+        'area_um2': 50**2,
+        "type": 'EnsembleIR',
+        "cavityBool": False
+    },
+    {
+        "bibtex": "Jensen2014",
+        "year": 2014,
+        "url": None,
+        "sensitivity_nTpRootHz": 2.5,
+        "volume_mm3": 90*90*200*1e-9,
+        "green_power_uW": -1,
+        "IR_power_W": -1,
+        "length_um": 200,
+        'area_um2': 90**2,
+        "type": 'EnsembleIR',
+        "cavityBool": True
+    },
+    {
+        "bibtex": "Chatzidrosos2017",
+        "year": 2017,
+        "url": None,
+        "sensitivity_nTpRootHz": 0.028,
+        "volume_mm3": 0.39*np.pi*(76e-3/2)**2,
+        "green_power_uW": -1,
+        "IR_power_W": -1,
+        "length_um": 0.39e3,
+        'area_um2': np.pi*(76/2)**2,
+        "type": 'EnsembleIR',
+        "cavityBool": True
+    },
+    {
+        "bibtex": "TayefehYounesi2025",
+        "year": 2025,
+        "url": None,
+        "sensitivity_nTpRootHz": 0.018,
+        "volume_mm3": 2.6*np.pi*0.02**2,
+        "green_power_uW": -1,
+        "IR_power_W": -1,
+        "length_um": 2.6e3,
+        'area_um2': np.pi*(40)**2,
+        "type": 'EnsembleIR',
+        "cavityBool": False
+    },
+    # {
+    #     "bibtex": "Schall2024",
+    #     "year": 2024,
+    #     "url": None,
+    #     "sensitivity_nTpRootHz": 7.5e-3,
+    #     "volume_mm3": 0.5*0.063**2,
+    #     "green_power_uW": -1,
+    #     "IR_power_W": -1,
+    #     "largest_dimension_nm": 200e3,
+    #     "type": 'EnsembleIR',
+    #     "cavityBool": True
+    # },
+    {
+        "bibtex": "OurWork",
+        "year": 2026,
+        "url": None,
+        "sensitivity_nTpRootHz": 253,
+        # "volume_mm3": 0.8 * np.pi * ((4.2/2) ** 2) * 1e-9,
+        "volume_mm3": calcVeff()*1e9,
+        "green_power_uW": 250,
+        "IR_power_W": 1e-6,
+        "length_um": np.pi*2*(1.9),
+        'area_um2': calcVeff()*1e18/(np.pi*2*(1.9)),
+        "type": 'EnsembleIR',
+        "cavityBool": True
+    },
+    {
+        "bibtex": "OurWorkImproved",
+        "year": 2025,
+        "url": None,
+        "sensitivity_nTpRootHz": 1,
+        # "volume_mm3": 0.8 * np.pi * ((4.2/2) ** 2) * 1e-9,
+        "volume_mm3": calcVeff()*1e9,
+        "green_power_uW": 250,
+        "IR_power_W": 1e-6,
+        "length_um": np.pi*2*(1.9),
+        'area_um2': calcVeff()*1e18/(np.pi*2*(1.9)),
+        "type": 'EnsembleIR',
+        "cavityBool": True
+    },
+]
 #%%% Figure 8
 def plotLitReview(saveBool=False):
 
-    data = [
-        # {
-        #     "year": 2008,
-        #     "url": "https://www.nature.com/articles/nphys1075#Sec2",
-        #     "sensitivity_nTpRootHz": 1e3,
-        #     "volume_mm3": (100e-6)**3,
-        #     "green_power_uW": None,
-        #     "largest_dimension_nm": 100,
-        #     "type": 'Single',
-        #     "bibtex": "Taylor2008"
-        # },
-        # {
-        #     "year": 2008,
-        #     "url": "https://www.nature.com/articles/nature07279",
-        #     "sensitivity_nTpRootHz": 0.5e3,
-        #     "volume_mm3": (100e-6)**3,
-        #     "green_power_uW": None,
-        #     "largest_dimension_nm": 100,
-        #     "type": 'Single',
-        #     "bibtex": "Maze2008"
-        # },
-        {
-            "year": 2013,
-            "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.110.130802#supplemental",
-            "sensitivity_nTpRootHz": 50,
-            "volume_mm3": (100e-6)**3,
-            "green_power_uW": 1.2e3,
-            "largest_dimension_nm": None,
-            "type": 'Single',
-            "bibtex": "Fang2013"
-        },
-        {
-            "year": 2015,
-            "url": "https://www.nature.com/articles/nphys3291",
-            "sensitivity_nTpRootHz": 290e-3,
-            "volume_mm3": 3 * 3 * 0.3,
-            "green_power_uW": 50e3,
-            "largest_dimension_nm": 300e3,
-            "type": 'Ensemble',
-            "bibtex": "Clevenson2015"
-        },
-        {
-            "year": 2016,
-            "url": "https://www.pnas.org/doi/10.1073/pnas.1601513113",
-            "sensitivity_nTpRootHz": 15e-3,
-            "volume_mm3": 13 * 200 * 2000 * 1e-9,
-            "green_power_uW": 4.5e6,
-            "largest_dimension_nm": 2e6,
-            "type": 'Ensemble',
-            "bibtex": "Barry2016"
-        },
-        # {
-        #     "bibtex": "Pelliccione2016",
-        #     "year": 2016,
-        #     "url": "https://doi.org/10.1038/nnano.2016.68",
-        #     "sensitivity_nTpRootHz": 3e3,
-        #     "volume_mm3": (10e-6)**2*200e-6,
-        #     "green_power_uW": 30,
-        #     "largest_dimension_nm": 6,
-        #     "type": 'Single'
-        # },
-        {
-            "year": 2020,
-            "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.14.044058",
-            "sensitivity_nTpRootHz": 310e-3,
-            "volume_mm3": 600 * 4650 * 1e-9,
-            "green_power_uW": 1e6,
-            "largest_dimension_nm": 4650,
-            "type": 'Ensemble',
-            "bibtex": "Patel2020"
-        },
-        {
-            "year": 2021,
-            "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/qute.202000111",
-            "sensitivity_nTpRootHz": 344e-3,
-            "volume_mm3": (0.5*np.pi*0.035**2),
-            # "volume_mm3": 0.8*0.8*0.5,
-            "green_power_uW": 23.5e3,
-            "largest_dimension_nm": 0.5e6,
-            "type": 'Ensemble',
-            "bibtex": "Sturner2021"
-        },
-        {
-            "bibtex": "Zhang2021",
-            "year": 2021,
-            "url": "https://journals.aps.org/prapplied/pdf/10.1103/PhysRevApplied.15.064075",
-            "sensitivity_nTpRootHz": 17e-3,
-            "volume_mm3": 0.5,
-            "green_power_uW": 100e3,
-            "type": 'Ensemble',
-        },
-        {
-            "year": 2022,
-            "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.17.014009",
-            "sensitivity_nTpRootHz": 70e-3,
-            "volume_mm3": 200 * 200 * 3 * 1e-9,
-            "green_power_uW": 400e3,
-            "largest_dimension_nm": 200e3,
-            "type": 'Ensemble',
-            "bibtex": "HyunShim2022"
-        },
-        {
-            "year": 2023,
-            "url": "https://pubs.acs.org/doi/pdf/10.1021/acsphotonics.3c00259",
-            "sensitivity_nTpRootHz": 4.2e3, #PNSL sensitivity
-            "volume_mm3": 1e-8, #40e-3*0.25e-6
-            "green_power_uW": 0.09,
-            "largest_dimension_nm": 40e3,
-            "type": 'Ensemble',
-            "bibtex": "Li2023"
-        },
-        {
-            "year": 2023,
-            "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.19.044042",
-            "sensitivity_nTpRootHz": 30e-3,
-            "volume_mm3": 1,
-            "green_power_uW": 1.8e6,
-            "largest_dimension_nm": 1e6,
-            "type": 'Ensemble',
-            "bibtex": "Graham2023"
-        },
-        {
-            "year": 2024,
-            "url": "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.22.044069",
-            "sensitivity_nTpRootHz": 0.46e-3,
-            "volume_mm3": 3 * 3 * 0.62,
-            "green_power_uW": 12e6,
-            "largest_dimension_nm": 3e6,
-            "type": 'Ensemble',
-            "bibtex": "Barry2024"
-        },
-        {
-            "bibtex": "Sekiguchi2024",
-            "year": 2024,
-            "url": "https://journals.aps.org/prapplied/pdf/10.1103/PhysRevApplied.21.064010",
-            "sensitivity_nTpRootHz": 9.4e-3,
-            "volume_mm3": 4e-3, # sensing volume of 4 × 10−3 mm3
-            "green_power_uW": 390e3,
-            "largest_dimension_nm": 400e3,
-            "type": 'Ensemble'
-        },
-        {
-            "year": 2025,
-            "url": "https://www.nature.com/articles/s43246-025-00770-x#Sec14",
-            "sensitivity_nTpRootHz": 1e3,
-            # "volume_mm3": 2.6 * 0.44 * 0.1 * 1e-9,
-            "volume_mm3": np.pi*2.8**2 * 0.7 * 1e-9,
-            "green_power_uW": 10e3,
-            "largest_dimension_nm": 2600,
-            "type": 'Ensemble',
-            "bibtex": "Katsumi2025"
-        },
-        {
-            "bibtex": "Sorensen2025",
-            "year": 2025,
-            "url": None,
-            "sensitivity_nTpRootHz": 58,
-            "volume_mm3": 0.8 * 3.1416 * ((4.4/2) ** 2) * 1e-9,
-            "green_power_uW": 250,
-            "largest_dimension_nm": 4400,
-            "type": 'Ensemble'
-        },
-        {
-            "bibtex": "Acosta2010",
-            "year": 2010,
-            "url": None,
-            "sensitivity_nTpRootHz": 7,
-            "volume_mm3": 0.05*0.05*0.3,
-            "green_power_uW": 8e5,
-            "IR_power_W": 8e-3,
-            "length_um": 300,
-            'area_um2': 50**2,
-            "type": 'EnsembleIR',
-            "cavityBool": False
-        },
-        {
-            "bibtex": "Jensen2014",
-            "year": 2014,
-            "url": None,
-            "sensitivity_nTpRootHz": 2.5,
-            "volume_mm3": 90*90*200*1e-9,
-            "green_power_uW": -1,
-            "IR_power_W": -1,
-            "length_um": 200,
-            'area_um2': 90**2,
-            "type": 'EnsembleIR',
-            "cavityBool": True
-        },
-        {
-            "bibtex": "Chatzidrosos2017",
-            "year": 2017,
-            "url": None,
-            "sensitivity_nTpRootHz": 0.028,
-            "volume_mm3": 0.39*np.pi*(76e-3/2)**2,
-            "green_power_uW": -1,
-            "IR_power_W": -1,
-            "length_um": 0.39e3,
-            'area_um2': np.pi*(76/2)**2,
-            "type": 'EnsembleIR',
-            "cavityBool": True
-        },
-        {
-            "bibtex": "TayefehYounesi2025",
-            "year": 2025,
-            "url": None,
-            "sensitivity_nTpRootHz": 0.018,
-            "volume_mm3": 2.6*np.pi*0.02**2,
-            "green_power_uW": -1,
-            "IR_power_W": -1,
-            "length_um": 2.6e3,
-            'area_um2': np.pi*(40)**2,
-            "type": 'EnsembleIR',
-            "cavityBool": False
-        },
-        # {
-        #     "bibtex": "Schall2024",
-        #     "year": 2024,
-        #     "url": None,
-        #     "sensitivity_nTpRootHz": 7.5e-3,
-        #     "volume_mm3": 0.5*0.063**2,
-        #     "green_power_uW": -1,
-        #     "IR_power_W": -1,
-        #     "largest_dimension_nm": 200e3,
-        #     "type": 'EnsembleIR',
-        #     "cavityBool": True
-        # },
-        {
-            "bibtex": "OurWork",
-            "year": 2026,
-            "url": None,
-            "sensitivity_nTpRootHz": 253,
-            # "volume_mm3": 0.8 * np.pi * ((4.2/2) ** 2) * 1e-9,
-            "volume_mm3": calcVeff()*1e9,
-            "green_power_uW": 250,
-            "IR_power_W": 1e-6,
-            "length_um": np.pi*2*(1.9),
-            'area_um2': calcVeff()*1e18/(np.pi*2*(1.9)),
-            "type": 'EnsembleIR',
-            "cavityBool": True
-        },
-        {
-            "bibtex": "OurWorkImproved",
-            "year": 2025,
-            "url": None,
-            "sensitivity_nTpRootHz": 1,
-            # "volume_mm3": 0.8 * np.pi * ((4.2/2) ** 2) * 1e-9,
-            "volume_mm3": calcVeff()*1e9,
-            "green_power_uW": 250,
-            "IR_power_W": 1e-6,
-            "length_um": np.pi*2*(1.9),
-            'area_um2': calcVeff()*1e18/(np.pi*2*(1.9)),
-            "type": 'EnsembleIR',
-            "cavityBool": True
-        },
-    ]
+    
 
-    df = pd.DataFrame(data)
+    df = pd.DataFrame(dataLitRev)
 
     fig, axArr = plot_custom(
         PRQuantumWidthHalf, 0.55*PRQuantumWidthFull,
@@ -5805,6 +5805,7 @@ def plotLitReview(saveBool=False):
     L0 = 1/alpha #mm
 
     # A = volumeCont/L0
+    A = 1
     beta = calcBeta(A)
     etaDiamondAbsorptionLengthNoCavity = beta/np.abs(alpha0 - alpha1)/L0*1e9
 
@@ -5850,6 +5851,271 @@ def plotLitReview(saveBool=False):
     ax.spines['left'].set_bounds(min_y_value,max_y_value)
     
     ax.set_ylim([min_y_value, max_y_value])
+    ax.set_xlim([min_x_value, max_x_value])
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    ax.tick_params(axis='y', pad=3)  # Padding for y-axis tick labels
+
+    # second axis
+    ax = axArr[1]
+    
+    for idx, (i, row) in enumerate(date_sorted.iterrows(), start=1):
+        # print('i = ',rf'$\mathbf{{\mathrm{{{idx}}}}}$', '  ' , row['bibtex'])
+        if not(row['type'] == "EnsembleIR") & (row['bibtex'] != "OurWork")& (row['bibtex'] != "OurWorkImproved"):
+            continue
+        ax.scatter(
+            row['length_um']/1e6,
+            row['sensitivity_nTpRootHz']*np.sqrt(row['area_um2'])*1e-6,
+            color=colorDarkRed,
+            s=2)
+        
+        texts.append(
+            ax.text(
+                row['length_um']/1e6*1.1,
+                row['sensitivity_nTpRootHz']*np.sqrt(row['area_um2'])*1e-6,
+                str(idx),
+                fontsize=numfontsize-1,
+                color=colorDarkRed
+            )
+            )
+    
+    filt_our = df['bibtex'] == "OurWork"
+    ax.scatter(df[filt_our]['length_um']/1e6, df[filt_our]['sensitivity_nTpRootHz']*np.sqrt(df[filt_our]['area_um2'])*1e-6,
+               marker='*', color=colorDarkRed, s=s*3, zorder=2, edgecolors='none')
+    
+    filt_our = df['bibtex'] == "OurWorkImproved"
+    ax.scatter(df[filt_our]['length_um']/1e6, df[filt_our]['sensitivity_nTpRootHz']*np.sqrt(df[filt_our]['area_um2'])*1e-6,
+               marker='*', color='white', s=s*2, zorder=2, edgecolors=colorDarkRed, lw = lw)
+    
+    LArr_m = np.logspace(-6, 0, 101)
+    A = 1e-8
+    etaDiamondIdealCavity = np.array([calcEtalonSensitivity(L, A) for L in LArr_m])
+    etaBulk = np.array([calcBulkSensitivity(L, A) for L in LArr_m])
+    ax.plot(LArr_m, etaBulk*np.sqrt(A)*1e9, lw = 0.2/0.358, color =  'k', 
+            linestyle = '-', zorder = -1)
+    ax.plot(LArr_m, etaDiamondIdealCavity*np.sqrt(A)*1e9, lw = 0.2/0.358, color = 'k', 
+            linestyle = '-', zorder = -1)
+    
+    
+    
+    ax.fill_between(LArr_m, eta_sp(LArr_m*A)*np.sqrt(A)*1e-10, eta_sp(LArr_m*A)*np.sqrt(A),
+                    color = 'k', alpha = 0.3, lw = 0)
+    
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    min_x_value = 1e-6
+    max_x_value = 1e-2
+    min_y_value = 1e-10
+    max_y_value = 1e-2
+    
+    rangex = max_x_value - min_x_value
+    rangey = max_y_value - min_y_value
+    
+    limScale = 0.07
+    limScaley = 0.06
+    limScaleMin = rangey*limScaley
+    limScaleMax = rangey*limScaley
+    
+    ax.spines["right"].set_visible(False)
+    ax.spines["top"].set_visible(False)
+    # ax.spines["bottom"].set_visible(False)
+    ax.yaxis.set_ticks_position('left')
+    ax.tick_params(axis='y', which='both', left=True, right=False, labelleft=True)
+    ax.tick_params(axis='x', which='both', top=False, bottom=False)
+    
+    ax.spines['bottom'].set_bounds(min_x_value,max_x_value)
+    # ax.xaxis.set_label_position("bottom")
+    ax.xaxis.set_ticks_position('bottom')
+    
+    ax.spines['left'].set_bounds(min_y_value,max_y_value)
+    
+    # ax.set_yticks([min_y_value, 0, max_y_value])
+    # ax.set_yticklabels([r'$-1$', r'$0$', r'$1$'], fontsize = numfontsize)
+    # ax.set_xticks([-6,0,6])
+    
+    ax.set_ylim([min_y_value, max_y_value])
+    ax.set_xlim([min_x_value, max_x_value])
+    
+    if saveBool:
+        fig.savefig(
+            (_FIGURES_DIR + "/") + "litReviewPaper" + ".svg", dpi=300, bbox_inches="tight",transparent=True
+        )
+        # fig2.savefig(
+        #     "../figures/" + "litReviewPaperNorm" + ".svg", dpi=300, bbox_inches="tight",transparent=True
+        # )
+    plt.show()
+    
+def plotLitReviewVolNorm(saveBool=False):
+
+    df = pd.DataFrame(dataLitRev)
+
+    fig, axArr = plot_custom(
+        PRQuantumWidthHalf, 0.55*PRQuantumWidthFull,
+        [r"sampled volume, $\delta V$ (mm$^3$)",r"length, $L$ (m)"],
+        [r"sensitivity, $\eta$ (nT$\,$Hz$^{-1/2}$)", r"$\eta \sqrt{A}$ (nT$\,$Hz$^{-1/2}$m)"],
+        labelPadX=3, labelPadY=5, commonY=False, commonX=False,
+        wSpaceSetting=0, hSpaceSetting=0,
+        spineColor='black', tickColor='black', textColor='black',
+        nrow=2, fontType='BeraSans', axefont=labelfontsize,
+        numsize=numfontsize, widthBool=False
+    )
+    ax = axArr[0]
+    # ax.grid(zorder = -1)
+    date_sorted = df.sort_values(by='year')
+
+    texts = []
+    # for idx, (i, row) in enumerate(date_sorted.iterrows(), start=1):
+    #     print(f"i = {idx} {row['bibtex']}")
+    #     if not(row['type'] == "Single") & (row['bibtex'] != "OurWork")& (row['bibtex'] != "OurWorkImproved"):
+    #         continue
+    #     ax.scatter(
+    #         row['volume_mm3'],
+    #         row['sensitivity_nTpRootHz'],
+    #         color=colorBlue,
+    #         s=2
+    #     )
+
+    #     texts.append(
+    #         ax.text(
+    #             row['volume_mm3']*1.5,
+    #             row['sensitivity_nTpRootHz']*1.1,
+    #             str(idx),
+    #             fontsize=numfontsize-1,
+    #             color=colorBlue
+    #         )
+    #         )
+        
+    for idx, (i, row) in enumerate(date_sorted.iterrows(), start=1):
+        print(f"i = {idx} {row['bibtex']}")
+        if not(row['type'] == "Ensemble") & (row['bibtex'] != "OurWork")& (row['bibtex'] != "OurWorkImproved"):
+            continue
+        ax.scatter(
+            row['volume_mm3'],
+            row['sensitivity_nTpRootHz']*(row['volume_mm3']*1e9)**(1/2),
+            color=colorRed,
+            s=2)
+
+        texts.append(
+            ax.text(
+                row['volume_mm3']*1.5,
+                row['sensitivity_nTpRootHz']*1.1*(row['volume_mm3']*1e9)**(1/2),
+                str(idx),
+                fontsize=numfontsize-1,
+                color=colorRed
+            )
+            )
+        
+    for idx, (i, row) in enumerate(date_sorted.iterrows(), start=1):
+        # print(f"i = {idx} {row['bibtex']}")
+        if not(row['type'] == "EnsembleIR") & (row['bibtex'] != "OurWork")& (row['bibtex'] != "OurWorkImproved"):
+            continue
+        ax.scatter(
+            row['volume_mm3'],
+            row['sensitivity_nTpRootHz']*(row['volume_mm3']*1e9)**(1/2),
+            color=colorDarkRed,
+            s=2)
+
+        texts.append(
+            ax.text(
+                row['volume_mm3']*1.5,
+                row['sensitivity_nTpRootHz']*1.1*(row['volume_mm3']*1e9)**(1/2),
+                rf'\textbf{{\text{{{idx}}}}}',
+                fontsize=numfontsize-1,
+                color=colorDarkRed
+            )
+            )
+
+    # Our work as an asterisk
+    s = 20
+    filt_our = df['bibtex'] == "OurWork"
+    ax.scatter(df[filt_our]['volume_mm3'], df[filt_our]['sensitivity_nTpRootHz']*(df[filt_our]['volume_mm3']*1e9)**(1/2),
+               marker='*', color=colorDarkRed, s=s*3, zorder=2, edgecolors='none')
+    filt_our = df['bibtex'] == "OurWorkImproved"
+    ax.scatter(df[filt_our]['volume_mm3'], df[filt_our]['sensitivity_nTpRootHz']*(df[filt_our]['volume_mm3']*1e9)**(1/2),
+                marker='*', color='white', s=s*2, zorder=2, edgecolors=colorDarkRed, lw = lw)
+
+    volumeCont = np.logspace(-14.7, 1, 100)/1e9
+    num_NV = lambda V: (V * rho_NV)
+        
+    sens_triplet, C_triplet, nu_triplet, R_triplet = solveSensitivityVisSingle(
+                                    OmegaR=OmegaROpt_vis,
+                                    I_p=I_pOpt_vis,
+                                    bw=0.01e9*2*np.pi,
+                                    Npoints=101,
+                                    lamb=532e-9,
+                                    returnAllParams=True
+                                    )
+    
+    eta_CW_psnl = calcSensitivityCW_countrate(nu_triplet*1e3, C_triplet/4, R_triplet*num_NV(volumeCont))*1e9
+    eta_Ramsey_psnl = calcSensitivityRamsey_countrate(C_triplet*2/4, R_triplet*num_NV(volumeCont), tread = 1e-6, tdephase = T2s, twrite = 1e-6)*1e9
+    
+    eta_sp = lambda V: 1/(gamma*np.sqrt(num_NV(V)*T2s))*1e9
+
+    LArr = volumeCont**(1/3)
+    # etaDiamondCubeNoCavity = []
+    # Tm = 1
+    # for j, L in enumerate(LArr):
+    #     A = L**2
+        
+    #     T0 = TEtalon(Tm, L, alpha0)  
+    #     T1 = TEtalon(Tm, L, alpha1) 
+    #     T = T0/2 + T1/2
+    #     C = (T0-T1)/T
+    #     P = PinEtalon(Tm, L, alpha, I_sOpt, A)
+    #     R = T*P/(hbar*omegas)
+    #     etaDiamondCubeNoCavity.append(calcSensitivityCW(nuOpt, C, P*T, lamb_s)*1e9)
+
+    L0 = 1/alpha #mm
+
+    # A = volumeCont/L0
+    A = 1
+    beta = calcBeta(A)
+    etaDiamondAbsorptionLengthNoCavity = beta/np.abs(alpha0 - alpha1)/L0*1e9
+
+    # ax.plot(volumeCont*1e9, etaDiamondAbsorptionLengthNoCavity, lw = 0.2/0.358, color = colorDarkRed , zorder = -1)
+    
+    L0 = 1e-6
+    A = volumeCont/L0
+    beta = 4/(3*np.sqrt(3)) * 1/gamma * nuOpt * np.sqrt(hbar*omegas/I_sOpt/A)
+    etaDiamondIdealSmallCavity = beta*np.sqrt(alpha)/np.abs(alpha0-alpha1)/np.sqrt(L0)*1e9
+
+    print(eta_CW_psnl/etaDiamondIdealSmallCavity)
+    # ax.plot(volumeCont*1e9, etaDiamondIdealSmallCavity, lw = 0.2/0.358, color = colorDarkRed, linestyle = '-' , zorder = -1)
+    
+    # ax.plot(volumeCont*1e9, eta_CW_psnl, color = colorRed, lw = lw, zorder = -1)
+    # ax.plot(volumeCont*1e9, eta_Ramsey_psnl, color = colorRed ,  linestyle = '--', lw = lw, zorder = -1)
+    # ax.fill_between(volumeCont*1e9, eta_sp(volumeCont)*1e-10, eta_sp(volumeCont),
+    #                 color = 'k', alpha = 0.3, lw = 0, zorder = -1)
+    # ax.plot(volumeCont*1e9, eta_sp(volumeCont)*100,
+    #                 color = 'k', lw = lw, zorder = -1)
+    
+    min_x_value = 1e-11
+    max_x_value = 1e1
+    min_y_value = 1e-4
+    max_y_value = 1e4
+    
+    rangex = max_x_value - min_x_value
+    rangey = max_y_value - min_y_value
+    
+    limScale = 0.07
+    limScaley = 0.06
+    limScaleMin = rangey*limScaley
+    limScaleMax = rangey*limScaley
+    
+    ax.spines["right"].set_visible(False)
+    ax.spines["top"].set_visible(False)
+    ax.yaxis.set_ticks_position('left')
+    ax.tick_params(axis='y', which='both', left=True, right=False, labelleft=True)
+    ax.tick_params(axis='x', which='both', top=False, bottom=False)
+    
+    ax.spines['bottom'].set_bounds(min_x_value,max_x_value)
+    ax.xaxis.set_ticks_position('bottom')
+    
+    ax.spines['left'].set_bounds(min_y_value,max_y_value)
+    
+    # ax.set_ylim([min_y_value, max_y_value])
     ax.set_xlim([min_x_value, max_x_value])
     ax.set_xscale('log')
     ax.set_yscale('log')
@@ -8371,7 +8637,7 @@ if __name__ == "__main__":
 
     #%% paper function calls
 
-    saveBool = True
+    saveBool = False
 
     ## figure 1
     # plotZeemanSplitting(saveBool = saveBool)
@@ -8383,7 +8649,7 @@ if __name__ == "__main__":
     # plotEtalonSensitivity1D(saveBool)
     # plotSensitivityRelation(saveBool)
     # plotSensitivityComparison(saveBool)
-    plotSensitivityComparison2(saveBool)
+    # plotSensitivityComparison2(saveBool)
 
     ## figure 3
     # plotIRSpectrometerCombined(saveBool)
@@ -8411,6 +8677,7 @@ if __name__ == "__main__":
 # 
     ## figure 8
     # plotLitReview(saveBool)
+    # plotLitReviewVolNorm(saveBool)
 
     ## Appendix
     # plotCWOptimization(saveBool = saveBool)
