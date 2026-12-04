@@ -41,6 +41,7 @@ from allantools import oadev
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 _FIGURES_DIR = os.path.join(_THIS_DIR, "..", "__figures")
 _REFFILES_DIR = os.path.join(_THIS_DIR, "..", "__refFiles")
+_MODELDATA_DIR = os.path.join(_THIS_DIR, "..", "__modelData")
 
 warnings.filterwarnings("ignore", message="invalid value encountered in divide")
 warnings.filterwarnings("ignore", message="invalid value encountered in multiply")
@@ -2477,7 +2478,7 @@ def solveSensitivityVaryIRPowerInset(saveBool = False,
     plt.show()
 
 def solveSensitivityVaryIRPower(saveBool = False,
-                            N_IR = 101,
+                            N_IR = 100,
                             OmegaR = OmegaROpt,
                             I_p = I_pOpt,
                             P_smin = -4,
@@ -2485,7 +2486,8 @@ def solveSensitivityVaryIRPower(saveBool = False,
                             bw = 0.01e9*2*np.pi,
                             Npoints = 100,
                             A = 10e-6**2,
-                            Larr = 1e-3*np.array([1])): # 1e-4,1e-2,
+                            Larr = 1e-3*np.array([1]), # 1e-4,1e-2,
+                            loadSavedModel = True):  # plot the saved model curves if they exist (False: recalculate and save)
     
     
     fig, ax = plot_custom(
@@ -2509,16 +2511,31 @@ def solveSensitivityVaryIRPower(saveBool = False,
     nu0 = c_const/lamb0
     omega0 = nu0*2*np.pi
     
-    kex = nu0/2.509576482281477e+04
-    kc = nu0/6.763434893840459e+03
+    Veff = calcVeff()
+    g = 5e9
+    tau =1.004524991429497*np.exp(1j* -0.057891967231220)
+    kex1 = nu0/2.6e4
+    kex2 = kex1
+    ki1 = nu0/7.6e3
+    ki2 = ki1
+    Delta = 0
+    ng = 2.5
     
-    ng = nd
-    Veff = 18*(lamb0/ng)**3
     
-    powerW = dfFit['Power_uW'].values*1e-6*np.sqrt(etaFibreIR)
-    powerErrW = dfFit['PowerErr_uW'].values*1e-9
-    Ncav = P2ResNcav(powerW, etaFibreIR, omega0, kex, kc)
-    I = Ncav2I(Ncav, omega0, ng, Veff)
+    powerW = dfFit['Power_uW'].values*1e-6*np.sqrt(etaFibreIR)/2
+    powerErrW = dfFit['PowerErr_uW'].values*1e-9*np.sqrt(etaFibreIR)
+    
+    NcavMax = powerW*0
+    for i, power in enumerate(powerW):    
+        popt = [kex1, kex2, ki1, ki2, g, np.abs(tau), np.angle(tau),power, 1]
+        
+        # intracavity photon number / equivalent intensity at the drive power used
+        a = np.abs(calcIntracavityField(popt[0], popt[0] + popt[2], popt[1], popt[1]+ popt[3], Delta, popt[4]))
+        NcavMax[i] = calcPhotonsInCavity(a.max(), power)
+    
+    I = Ncav2I(NcavMax, omega0, ng, Veff)
+    
+    
     # convert power which is attenuation to Rabi frequency
     
     v_MHz = dfFit['v_kHz'].values/1000
@@ -2548,191 +2565,218 @@ def solveSensitivityVaryIRPower(saveBool = False,
 
     
     colors = [colorLightBlue, colorBlue,colorDarkBlue]
-    for j, L in enumerate(Larr):
+    # the model curves take a long time to calculate: they are saved after the first run and
+    # loaded on later runs, provided they were made with the same inputs
+    modelFile = os.path.join(_MODELDATA_DIR, "solveSensitivityVaryIRPower.npz")
+    savedModel = None
+    if loadSavedModel and os.path.exists(modelFile):
+        savedModel = np.load(modelFile)
+        if not (savedModel['N_IR'] == N_IR and np.allclose([savedModel['P_smin'], savedModel['P_smax'], savedModel['A']], [P_smin, P_smax, A])
+                and np.array_equal(savedModel['Larr'], Larr) and savedModel['OmegaR'] == OmegaR and savedModel['I_p'] == I_p):
+            print('saved model was made with different inputs; recalculating')
+            savedModel = None
+
+    if savedModel is not None:
+        print('loaded saved model from ', modelFile)
+        I_IR = savedModel['I_IR']
+        for j, L in enumerate(Larr):
+            ax.loglog(I_IR, savedModel['etaCSC'][j], lw = lw, color = colors[j] )
+            ax.loglog(I_IR, savedModel['etaNoCSC'][j], lw = lw, color = colors[j+2] , linestyle = '--', zorder=-1)
+    else:
+        etaCSCList = []     # eta/np.nanmin(eta) of the model with CSC, for each L
+        etaNoCSCList = []   # eta/np.nanmin(etaComplexModel) of the model without CSC, for each L
+        for j, L in enumerate(Larr):
         
-        Parr = np.logspace(P_smin, P_smax, N_IR)
-        I_IR = Parr/A
-        p7 = np.zeros([N_IR])
-        R_on = np.zeros([N_IR])
-        R_off = np.zeros([N_IR])
-        C = np.zeros([N_IR])
-        M = rho_NV
-        alpha0 = M*sigma_s
-        nu = np.zeros([N_IR])
-        detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
+            Parr = np.logspace(P_smin, P_smax, N_IR)
+            I_IR = Parr/A
+            p7 = np.zeros([N_IR])
+            R_on = np.zeros([N_IR])
+            R_off = np.zeros([N_IR])
+            C = np.zeros([N_IR])
+            M = rho_NV
+            alpha0 = M*sigma_s
+            nu = np.zeros([N_IR])
+            detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
         
         
         
-        PoA_min_list = []
-        eta_min_list = []
+            PoA_min_list = []
+            eta_min_list = []
         
-        for i, I_s in enumerate(tqdm(I_IR, desc="IR intensity")):
-            if I_s > 1e13:
-                break
+            for i, I_s in enumerate(tqdm(I_IR, desc="IR intensity")):
+                if I_s > 1e13:
+                    break
             
-            popOn =         nv_steady_state(
-                                            **default_params,
-                                            Omega = OmegaR, #rad/s
-                                            I_s = I_s,   #rad/s
-                                            I_p = I_p, #W/m^2
-                                            )
-            popOff = nv_steady_state(
-                                            **default_params,
-                                            Omega = 0, #rad/s
-                                            I_s = I_s,   #rad/s
-                                            I_p = I_p, #W/m^2
-                                            )
+                popOn =         nv_steady_state(
+                                                **default_params,
+                                                Omega = OmegaR, #rad/s
+                                                I_s = I_s,   #rad/s
+                                                I_p = I_p, #W/m^2
+                                                )
+                popOff = nv_steady_state(
+                                                **default_params,
+                                                Omega = 0, #rad/s
+                                                I_s = I_s,   #rad/s
+                                                I_p = I_p, #W/m^2
+                                                )
                 
-            R_on[i] = (popOn[7])
-            R_off[i] = (popOff[7])
-            C[i] = -(R_off[i]-R_on[i])
+                R_on[i] = (popOn[7])
+                R_off[i] = (popOff[7])
+                C[i] = -(R_off[i]-R_on[i])
     
-            while True:
-                detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
-                Cdet = np.zeros(Npoints)
-                for k, det in enumerate(detunings):
-                    params = default_params.copy()
-                    params["detuning"] = det
-                    popDet =    nv_steady_state(
-                                                    **params,
-                                                    Omega = OmegaR, #rad/s
-                                                    I_s = I_s,   #rad/s
-                                                    I_p = I_p, #W/m^2
-                                                    )
-                    Cdet[k] = -(R_off[i] - (popDet[7]))
+                while True:
+                    detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
+                    Cdet = np.zeros(Npoints)
+                    for k, det in enumerate(detunings):
+                        params = default_params.copy()
+                        params["detuning"] = det
+                        popDet =    nv_steady_state(
+                                                        **params,
+                                                        Omega = OmegaR, #rad/s
+                                                        I_s = I_s,   #rad/s
+                                                        I_p = I_p, #W/m^2
+                                                        )
+                        Cdet[k] = -(R_off[i] - (popDet[7]))
                     
                 
-                peaks, FWHM = solvePeakWidthAndHeight(detunings/1e9/(2*np.pi), Cdet)
-                # plt.plot(detunings/1e9/(2*np.pi),Cdet)
-                # print('FWHM ', FWHM, ' bw ', bw/1e9/(2*np.pi))
-                # plt.show()
-                if np.size(FWHM) < 1:
-                    print('FWHM fitting didnt work')
-                elif (np.max(Cdet) - np.min(Cdet))/np.max(Cdet) < 0.8:
-                    bw = bw*2
-                    continue
-                elif FWHM < bw/1e9/(2*np.pi) and FWHM > bw/5/1e9/(2*np.pi):
-                    nu[i] = FWHM[0]*1e9
-                    break
-                elif FWHM >= bw/2:
-                    bw = bw*2
-                    continue
-                else:
-                    bw = bw/3
-                    continue
-                    
-                    
-    
-        TOff = np.exp(-alpha0*R_off*L)
-        TOn = np.exp(-alpha0*R_on*L) 
-        C = np.abs(TOff-TOn)/(TOff + TOn)*2
-        # print(C)
-        
-        lamb = 1042e-9
-        eta = calcSensitivityCW(nu, C, Parr*(TOff + TOn)/2, lamb)
-        eta0 = calcSensitivityCW(nu[0], C[0], Parr*(TOff[0] + TOn[0])/2, lamb)
-        # print(eta)
-        
-        eta_min_idx = np.argmin(eta)   # index of minimum eta
-        PoA_min = (I_IR[eta_min_idx])     # (optional) the minimum eta itself
-        print(PoA_min, '  ')
-        
-        PoA_min_list.append(PoA_min)
-        
-        
-        ax.loglog(I_IR, eta/np.nanmin(eta), lw = lw, color = colors[j] )
-        # ax.loglog(I_IR, eta0, 'k--', lw = 0.2/0.358)
-    etaComplexModel = eta
-    for j, L in enumerate(Larr):
-        Parr = np.logspace(P_smin, P_smax, N_IR)
-        I_IR = Parr/A
-        p7 = np.zeros([N_IR])
-        R_on = np.zeros([N_IR])
-        R_off = np.zeros([N_IR])
-        C = np.zeros([N_IR])
-        M = rho_NV
-        alpha0 = M*sigma_s
-        # print(alpha0)
-        nu = np.zeros([N_IR])
-        detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
-        
-        
-        PoA_min_list = []
-        eta_min_list = []
-        
-        for i, I_s in enumerate(tqdm(I_IR, desc="IR intensity")):
-            popOn =         nv_steady_state(
-                                            **simple_params,
-                                            Omega = OmegaR, #rad/s
-                                            I_s = I_s,   #rad/s
-                                            I_p = I_p, #W/m^2
-                                            )
-            popOff = nv_steady_state(
-                                            **simple_params,
-                                            Omega = 0, #rad/s
-                                            I_s = I_s,   #rad/s
-                                            I_p = I_p, #W/m^2
-                                            )
-                
-            R_on[i] = (popOn[7])
-            R_off[i] = (popOff[7])
-            C[i] = -(R_off[i]-R_on[i])
-    
-            while True:
-                detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
-                Cdet = np.zeros(Npoints)
-                for k, det in enumerate(detunings):
-                    params = simple_params.copy()
-                    params["detuning"] = det
-                    popDet =    nv_steady_state(
-                                                    **params,
-                                                    Omega = OmegaR, #rad/s
-                                                    I_s = I_s,   #rad/s
-                                                    I_p = I_p, #W/m^2
-                                                    )
-                    Cdet[k] = -(R_off[i] - (popDet[7]))
-                    
-                
-                peaks, FWHM = solvePeakWidthAndHeight(detunings/1e9/(2*np.pi), Cdet)
-                # plt.plot(detunings/1e9/(2*np.pi),Cdet)
-                # print('FWHM ', FWHM, ' bw ', bw/1e9/(2*np.pi))
-                # plt.show()
-                if np.size(FWHM) < 1:
-                    print('FWHM fitting didnt work')
-                elif (np.max(Cdet) - np.min(Cdet))/np.max(Cdet) < 0.8:
-                    bw = bw*2
-                    continue
-                elif FWHM < bw/1e9/(2*np.pi) and FWHM > bw/5/1e9/(2*np.pi):
-                    nu[i] = FWHM[0]*1e9
-                    break
-                elif FWHM >= bw/2:
-                    bw = bw*2
-                    continue
-                else:
-                    bw = bw/3
-                    continue
+                    peaks, FWHM = solvePeakWidthAndHeight(detunings/1e9/(2*np.pi), Cdet)
+                    # plt.plot(detunings/1e9/(2*np.pi),Cdet)
+                    # print('FWHM ', FWHM, ' bw ', bw/1e9/(2*np.pi))
+                    # plt.show()
+                    if np.size(FWHM) < 1:
+                        print('FWHM fitting didnt work')
+                    elif (np.max(Cdet) - np.min(Cdet))/np.max(Cdet) < 0.8:
+                        bw = bw*2
+                        continue
+                    elif FWHM < bw/1e9/(2*np.pi) and FWHM > bw/5/1e9/(2*np.pi):
+                        nu[i] = FWHM[0]*1e9
+                        break
+                    elif FWHM >= bw/2:
+                        bw = bw*2
+                        continue
+                    else:
+                        bw = bw/3
+                        continue
                     
                     
     
-        TOff = np.exp(-alpha0*R_off*L)
-        TOn = np.exp(-alpha0*R_on*L) 
-        C = np.abs(TOff-TOn)/(TOff + TOn)*2
-        # print(C)
+            TOff = np.exp(-alpha0*R_off*L)
+            TOn = np.exp(-alpha0*R_on*L) 
+            C = np.abs(TOff-TOn)/(TOff + TOn)*2
+            # print(C)
         
-        lamb = 1042e-9
-        eta = calcSensitivityCW(nu, C, Parr*(TOff + TOn)/2, lamb)
-        eta0 = calcSensitivityCW(nu[0], C[0], Parr*(TOff[0] + TOn[0])/2, lamb)
-        # print(eta)
+            lamb = 1042e-9
+            eta = calcSensitivityCW(nu, C, Parr*(TOff + TOn)/2, lamb)
+            eta0 = calcSensitivityCW(nu[0], C[0], Parr*(TOff[0] + TOn[0])/2, lamb)
+            # print(eta)
         
-        eta_min_idx = np.argmin(eta)   # index of minimum eta
-        PoA_min = (I_IR[eta_min_idx])     # (optional) the minimum eta itself
-        print(PoA_min, '  ')
+            eta_min_idx = np.argmin(eta)   # index of minimum eta
+            PoA_min = (I_IR[eta_min_idx])     # (optional) the minimum eta itself
+            print(PoA_min, '  ')
         
-        PoA_min_list.append(PoA_min)
+            PoA_min_list.append(PoA_min)
         
         
-        ax.loglog(I_IR, eta/np.nanmin(etaComplexModel), lw = lw, color = colors[j+2] , linestyle = '--', zorder=-1)
-        # ax.loglog(I_IR, eta0, 'k--', lw = 0.2/0.358)
+            ax.loglog(I_IR, eta/np.nanmin(eta), lw = lw, color = colors[j] )
+            etaCSCList.append(eta/np.nanmin(eta))
+            # ax.loglog(I_IR, eta0, 'k--', lw = 0.2/0.358)
+        etaComplexModel = eta
+        for j, L in enumerate(Larr):
+            Parr = np.logspace(P_smin, P_smax, N_IR)
+            I_IR = Parr/A
+            p7 = np.zeros([N_IR])
+            R_on = np.zeros([N_IR])
+            R_off = np.zeros([N_IR])
+            C = np.zeros([N_IR])
+            M = rho_NV
+            alpha0 = M*sigma_s
+            # print(alpha0)
+            nu = np.zeros([N_IR])
+            detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
+        
+        
+            PoA_min_list = []
+            eta_min_list = []
+        
+            for i, I_s in enumerate(tqdm(I_IR, desc="IR intensity")):
+                popOn =         nv_steady_state(
+                                                **simple_params,
+                                                Omega = OmegaR, #rad/s
+                                                I_s = I_s,   #rad/s
+                                                I_p = I_p, #W/m^2
+                                                )
+                popOff = nv_steady_state(
+                                                **simple_params,
+                                                Omega = 0, #rad/s
+                                                I_s = I_s,   #rad/s
+                                                I_p = I_p, #W/m^2
+                                                )
+                
+                R_on[i] = (popOn[7])
+                R_off[i] = (popOff[7])
+                C[i] = -(R_off[i]-R_on[i])
+    
+                while True:
+                    detunings = np.linspace(detuning - bw, detuning + bw, Npoints)
+                    Cdet = np.zeros(Npoints)
+                    for k, det in enumerate(detunings):
+                        params = simple_params.copy()
+                        params["detuning"] = det
+                        popDet =    nv_steady_state(
+                                                        **params,
+                                                        Omega = OmegaR, #rad/s
+                                                        I_s = I_s,   #rad/s
+                                                        I_p = I_p, #W/m^2
+                                                        )
+                        Cdet[k] = -(R_off[i] - (popDet[7]))
+                    
+                
+                    peaks, FWHM = solvePeakWidthAndHeight(detunings/1e9/(2*np.pi), Cdet)
+                    # plt.plot(detunings/1e9/(2*np.pi),Cdet)
+                    # print('FWHM ', FWHM, ' bw ', bw/1e9/(2*np.pi))
+                    # plt.show()
+                    if np.size(FWHM) < 1:
+                        print('FWHM fitting didnt work')
+                    elif (np.max(Cdet) - np.min(Cdet))/np.max(Cdet) < 0.8:
+                        bw = bw*2
+                        continue
+                    elif FWHM < bw/1e9/(2*np.pi) and FWHM > bw/5/1e9/(2*np.pi):
+                        nu[i] = FWHM[0]*1e9
+                        break
+                    elif FWHM >= bw/2:
+                        bw = bw*2
+                        continue
+                    else:
+                        bw = bw/3
+                        continue
+                    
+                    
+    
+            TOff = np.exp(-alpha0*R_off*L)
+            TOn = np.exp(-alpha0*R_on*L) 
+            C = np.abs(TOff-TOn)/(TOff + TOn)*2
+            # print(C)
+        
+            lamb = 1042e-9
+            eta = calcSensitivityCW(nu, C, Parr*(TOff + TOn)/2, lamb)
+            eta0 = calcSensitivityCW(nu[0], C[0], Parr*(TOff[0] + TOn[0])/2, lamb)
+            # print(eta)
+        
+            eta_min_idx = np.argmin(eta)   # index of minimum eta
+            PoA_min = (I_IR[eta_min_idx])     # (optional) the minimum eta itself
+            print(PoA_min, '  ')
+        
+            PoA_min_list.append(PoA_min)
+        
+        
+            ax.loglog(I_IR, eta/np.nanmin(etaComplexModel), lw = lw, color = colors[j+2] , linestyle = '--', zorder=-1)
+            etaNoCSCList.append(eta/np.nanmin(etaComplexModel))
+            # ax.loglog(I_IR, eta0, 'k--', lw = 0.2/0.358)
+
+        os.makedirs(_MODELDATA_DIR, exist_ok = True)
+        np.savez(modelFile, I_IR = I_IR, etaCSC = np.array(etaCSCList), etaNoCSC = np.array(etaNoCSCList),
+                 N_IR = N_IR, P_smin = P_smin, P_smax = P_smax, A = A, Larr = Larr, OmegaR = OmegaR, I_p = I_p)
+        print('saved model to ', modelFile)
 
 
     ax.spines["right"].set_visible(False)
@@ -8645,7 +8689,7 @@ if __name__ == "__main__":
     # plotSpinContrastMechanisms(saveBool = saveBool)
 
     ## figure 2
-    # solveSensitivityVaryIRPower(saveBool = saveBool)
+    solveSensitivityVaryIRPower(saveBool = saveBool)
     # plotEtalonSensitivity1D(saveBool)
     # plotSensitivityRelation(saveBool)
     # plotSensitivityComparison(saveBool)
